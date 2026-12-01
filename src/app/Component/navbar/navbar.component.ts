@@ -52,7 +52,7 @@ loggedInUser: any = null;
     }
 
     google.accounts.id.initialize({
-      client_id: "129421237209-jricn8ed4fgld4glk6k716deq5ebsmpb.apps.googleusercontent.com",
+      client_id: "920310934205-6ug6dj2j4ovimj5sdipfo4rg5fk7a4od.apps.googleusercontent.com",
       callback: (response: any) => this.handlelogin(response)
     });
 
