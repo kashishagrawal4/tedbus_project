@@ -1,0 +1,78 @@
+<div class="max-w-3xl mx-auto p-4">
+  <h1 class="text-2xl font-bold mb-3">{{ 'community.title' | t }}</h1>
+  <a routerLink="/community" *ngIf="postId" class="underline">← {{ 'community.back' | t }}</a>
+  <p *ngIf="message" class="my-2 p-2 border rounded" role="status">{{ message }}</p>
+  <p *ngIf="!api.loggedIn" class="my-2">{{ 'community.loginToJoin' | t }}</p>
+
+  <ng-container *ngIf="!postId">
+    <p *ngIf="api.loggedIn && !canPost" class="my-2">{{ 'community.verifiedOnly' | t }}</p>
+    <form *ngIf="api.loggedIn && canPost" class="border rounded p-3 mb-4 flex flex-col gap-2" (ngSubmit)="publish()">
+      <b>{{ 'community.new' | t }}</b>
+      <div class="flex gap-2">
+        <select class="border rounded p-1" name="type" [(ngModel)]="draft.type">
+          <option *ngFor="let x of types" [value]="x">{{ 'community.' + x | t }}</option>
+        </select>
+        <select class="border rounded p-1" name="category" [(ngModel)]="draft.category">
+          <option *ngFor="let x of categories" [value]="x">{{ 'community.' + x | t }}</option>
+        </select>
+      </div>
+      <input class="border rounded p-2" name="title" maxlength="150" [(ngModel)]="draft.title" [placeholder]="'community.postTitle' | t" />
+      <textarea class="border rounded p-2" rows="4" name="body" maxlength="5000" [(ngModel)]="draft.body" [placeholder]="'community.body' | t"></textarea>
+      <label>{{ 'community.photos' | t }} <input type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="pickPhotos($event)" /></label>
+      <button class="bg-red-500 text-white rounded px-4 py-2 self-start" [disabled]="busy || !draft.title.trim() || !draft.body.trim()">
+        {{ 'community.publish' | t }}
+      </button>
+    </form>
+
+    <div class="flex flex-wrap gap-2 mb-3">
+      <select class="border rounded p-1" [(ngModel)]="filter.type" (ngModelChange)="load()">
+        <option value="">{{ 'community.allTypes' | t }}</option>
+        <option *ngFor="let x of types" [value]="x">{{ 'community.' + x | t }}</option>
+      </select>
+      <select class="border rounded p-1" [(ngModel)]="filter.category" (ngModelChange)="load()">
+        <option value="">{{ 'community.allTopics' | t }}</option>
+        <option *ngFor="let x of categories" [value]="x">{{ 'community.' + x | t }}</option>
+      </select>
+      <select class="border rounded p-1" [(ngModel)]="filter.sort" (ngModelChange)="load()">
+        <option value="new">{{ 'community.newest' | t }}</option>
+        <option value="popular">{{ 'community.popular' | t }}</option>
+      </select>
+    </div>
+  </ng-container>
+
+  <p *ngIf="!posts.length">{{ 'community.empty' | t }}</p>
+
+  <article *ngFor="let post of posts" class="border rounded-lg p-4 mb-4 bg-white">
+    <div class="text-sm text-gray-500">
+      {{ post.authorName }} · {{ post.createdAt | date: 'medium' }} · {{ 'community.' + post.type | t }} · {{ 'community.' + post.category | t }}
+      <span *ngIf="post.score >= 10" class="ml-2 font-semibold">🔥 {{ 'community.popularBadge' | t }}</span>
+    </div>
+    <h2 class="text-lg font-semibold"><a [routerLink]="['/community', post._id]">{{ post.title }}</a></h2>
+    <p class="whitespace-pre-line">{{ post.body }}</p>
+    <div class="flex flex-wrap gap-2 my-2">
+      <img *ngFor="let photo of post.photos" [src]="photo" alt="" class="h-40 rounded object-cover" />
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-sm">
+      <button type="button" (click)="like(post)" [attr.aria-pressed]="post.liked">{{ post.liked ? '❤️' : '🤍' }} {{ 'community.like' | t }} ({{ post.likeCount }})</button>
+      <span>{{ 'community.share' | t }}:</span>
+      <a [href]="shareUrl('whatsapp', post)" target="_blank" rel="noopener" class="underline">WhatsApp</a>
+      <a [href]="shareUrl('facebook', post)" target="_blank" rel="noopener" class="underline">Facebook</a>
+      <a [href]="shareUrl('x', post)" target="_blank" rel="noopener" class="underline">X</a>
+      <button type="button" class="underline" (click)="copy(post)">{{ 'community.copy' | t }}</button>
+      <button type="button" class="underline text-red-500" (click)="report(post)">{{ 'community.report' | t }}</button>
+    </div>
+
+    <div class="mt-3 text-sm">
+      <b>{{ 'community.comments' | t }} ({{ post.comments.length }})</b>
+      <div *ngFor="let c of post.comments" class="border-t py-1">
+        <b>{{ c.authorName }}:</b> {{ c.text }}
+        <button type="button" class="ml-2 underline text-gray-500" (click)="report(post, c)">{{ 'community.report' | t }}</button>
+      </div>
+      <form class="flex gap-2 mt-2" (ngSubmit)="comment(post)">
+        <input class="border rounded p-1 flex-1" maxlength="1000" [name]="'c' + post._id" [(ngModel)]="commentText[post._id]" [placeholder]="'community.addComment' | t" />
+        <button class="border rounded px-3">➤</button>
+      </form>
+    </div>
+  </article>
+</div>

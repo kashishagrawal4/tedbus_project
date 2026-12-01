@@ -1,0 +1,47 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+::-webkit-scrollbar{
+    background: white;
+    width: 0;
+}
+
+
+
+/* ---------- Dark mode ---------- */
+html.dark { color-scheme: dark; }
+html.dark body { background: #121212; color: #e5e7eb; }
+html.dark .bg-white, html.dark .sm\:bg-transparent { background-color: #1e1e1e !important; }
+html.dark .bg-gray-50, html.dark .bg-gray-100, html.dark .bg-gray-200 { background-color: #262626 !important; }
+html.dark .hover\:bg-gray-100:hover { background-color: #333 !important; }
+html.dark .text-black, html.dark .sm\:text-black, html.dark .text-gray-600, html.dark .text-gray-700,
+html.dark .text-gray-800, html.dark .text-\[\#4a4a4a\] { color: #e5e7eb !important; }
+html.dark .text-gray-400, html.dark .text-gray-500 { color: #a3a3a3 !important; }
+html.dark .border, html.dark .border-t, html.dark .border-b, html.dark .border-gray-200,
+html.dark .border-gray-300 { border-color: #444 !important; }
+html.dark .sm\:fill-black { fill: #e5e7eb; }
+html.dark input:not([type=checkbox]):not([type=radio]), html.dark select, html.dark textarea {
+  background-color: #262626; color: #e5e7eb; }
+/* existing component stylesheets */
+html.dark .Header, html.dark .HeaderTwo, html.dark .bus-box, html.dark .busBoxSection3,
+html.dark .bus-booking-form, html.dark .content-block, html.dark .form-input, html.dark .profilebox,
+html.dark .SingleTrip, html.dark .view-seats, html.dark .view-seats div:not(.seat),
+html.dark .payment__fullContainer div, html.dark .payment__fullContainer input,
+html.dark .sorting-bar, html.dark .sortingbar { background-color: #1e1e1e !important; color: #e5e7eb !important; }
+html.dark .bus-box div, html.dark .bus-box span, html.dark .Header p, html.dark .Header h3,
+html.dark .SingleTrip p, html.dark .userDetailInfo, html.dark .userDetailHeading,
+html.dark .leftPannel_eachListItem_text, html.dark .contactDetailsHeading, html.dark .profileHeading,
+html.dark app-sorting-bar *, html.dark app-left *, html.dark .passanger-info-title,
+html.dark .form-label, html.dark .form-radio-label { color: #e5e7eb !important; }
+html.dark app-sorting-bar > div, html.dark app-left > div { background-color: #1e1e1e !important; }
+html.dark .leftPannel > li:hover { background-color: #333; }
+/* Angular Material pop-ups */
+html.dark .mat-mdc-menu-panel, html.dark .mat-mdc-dialog-surface, html.dark .mat-datepicker-content,
+html.dark .mat-mdc-table, html.dark .mat-mdc-header-row {
+  background-color: #262626 !important; color: #e5e7eb !important; }
+html.dark .mat-mdc-menu-item-text, html.dark .mat-mdc-dialog-container *, html.dark .mat-mdc-cell,
+html.dark .mat-mdc-header-cell, html.dark .mat-datepicker-content button,
+html.dark .mat-calendar-body-cell-content, html.dark .mat-calendar-table-header th { color: #e5e7eb !important; }

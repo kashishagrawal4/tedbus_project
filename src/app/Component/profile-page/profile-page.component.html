@@ -1,0 +1,64 @@
+<p *ngIf="!currentcustomer" class="p-6">{{ 'common.login' | t }}</p>
+<div class="ProfilePannel" *ngIf="currentcustomer">
+  <div class="leftPart">
+    <ul class="leftPannel">
+      <li class="leftPannel_eachListItem">
+        <mat-icon>perm_identity</mat-icon>
+        <div class="leftPannel_eachListItem_text">{{ 'profile.dashboard' | t }}</div>
+      </li>
+      <div class="line"></div>
+      <li class="leftPannel_eachListOption" (click)="handlelistitemclick('trips')">
+        <i class="material-icons">location_on</i>
+        <div class="leftPannel_eachListItem_text">{{ 'nav.myTrips' | t }}</div>
+      </li>
+      <div class="line"></div>
+      <li class="leftPannel_eachListOption" (click)="handlelistitemclick('activity')">
+        <i class="material-icons">forum</i>
+        <div class="leftPannel_eachListItem_text">{{ 'profile.activity' | t }}</div>
+      </li>
+      <div class="line"></div>
+      <li class="leftPannel_eachListOption" (click)="handlelistitemclick('profile')">
+        <i class="material-icons">settings</i>
+        <div class="leftPannel_eachListItem_text">{{ 'nav.myProfile' | t }}</div>
+      </li>
+      <div class="line"></div>
+      <li class="leftPannel_eachListOption" (click)="handlelistitemclick('wallet')">
+        <i class="material-icons">account_balance_wallet</i>
+        <div class="leftPannel_eachListItem_text">{{ 'profile.wallet' | t }}</div>
+      </li>
+      <div class="line"></div>
+    </ul>
+  </div>
+  <div class="seprator"></div>
+
+  <div class="flex-1 p-3">
+    <p *ngIf="message" class="text-red-500">{{ message }}</p>
+    <app-my-trip *ngIf="selecteditem === 'trips'" [booking]="mytrip" (changed)="loadTrips()"></app-my-trip>
+    <div *ngIf="selecteditem === 'wallet'">{{ 'profile.walletSoon' | t }}</div>
+
+    <div *ngIf="selecteditem === 'profile'" class="border rounded p-4 max-w-xl">
+      <h2 class="text-xl font-semibold mb-2">{{ 'nav.myProfile' | t }}</h2>
+      <p>{{ 'profile.yourName' | t }}: <b>{{ currentcustomer.name }}</b></p>
+      <p>{{ 'profile.email' | t }}: <b>{{ currentcustomer.email }}</b></p>
+      <p *ngIf="currentcustomer.isVerified">✔ {{ 'profile.verified' | t }}</p>
+      <p *ngIf="activity?.trusted">🏅 {{ 'profile.trusted' | t }}</p>
+      <a routerLink="/notifications" class="underline">{{ 'notify.preferences' | t }}</a>
+    </div>
+
+    <div *ngIf="selecteditem === 'activity' && activity">
+      <h2 class="text-xl font-semibold">{{ 'activity.posts' | t }} ({{ activity.posts.length }})</h2>
+      <div *ngFor="let p of activity.posts" class="border rounded p-2 my-1">
+        <a *ngIf="p.status === 'published'; else plain" [routerLink]="['/community', p._id]" class="underline">{{ p.title }}</a>
+        <ng-template #plain>{{ p.title }}</ng-template>
+        · ❤️ {{ p.likes }} · 💬 {{ p.comments }} · {{ p.status | tv: 'status' }}
+        <span *ngIf="p.score >= 10">🔥 {{ 'community.popularBadge' | t }}</span>
+      </div>
+      <h2 class="text-xl font-semibold mt-4">{{ 'activity.comments' | t }} ({{ activity.comments.length }})</h2>
+      <div *ngFor="let c of activity.comments" class="border rounded p-2 my-1">
+        <a [routerLink]="['/community', c.postId]" class="underline">{{ c.postTitle }}</a>: {{ c.text }}
+      </div>
+      <h2 class="text-xl font-semibold mt-4">{{ 'activity.reviews' | t }} ({{ activity.reviews.length }})</h2>
+      <div *ngFor="let r of activity.reviews" class="border rounded p-2 my-1">{{ r.rating }}★ {{ r.text }} · {{ r.status | tv: 'status' }}</div>
+    </div>
+  </div>
+</div>

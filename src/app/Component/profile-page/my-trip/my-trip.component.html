@@ -1,0 +1,35 @@
+<p *ngIf="!booking?.length">{{ 'trip.none' | t }}</p>
+<p *ngIf="message" class="text-red-500">{{ message }}</p>
+<div class="SingleTrip" *ngFor="let trip of booking">
+  <div class="SingleTrip__image"><img [src]="randomimage" alt="bus" /></div>
+  <div style="display: flex; justify-content: space-evenly; flex-wrap: wrap; gap: 20px">
+    <div>
+      <p><b>{{ trip.departureDetails.city | tv: 'city' }} → {{ trip.arrivalDetails.city | tv: 'city' }}</b> · {{ trip.status | tv: 'status' }}</p>
+      <p>{{ 'trip.departure' | t }}: {{ trip.departureDetails.date }}, {{ trip.departureDetails.time }}:00</p>
+      <p>{{ 'trip.arrival' | t }}: {{ trip.arrivalDetails.date }}, {{ trip.arrivalDetails.time }}:00</p>
+      <p>{{ 'trip.fare' | t }}: {{ trip.fare }}</p>
+      <p class="text-sm">ID: {{ trip._id }}</p>
+    </div>
+    <div>
+      <p><b>{{ 'trip.passengers' | t }}</b></p>
+      <p>{{ trip.email }} · {{ trip.phoneNumber }}</p>
+      <p *ngFor="let p of trip.passengerDetails">{{ p.name }}, {{ p.gender | tv: 'gender' }}, {{ p.age }}</p>
+    </div>
+  </div>
+
+  <button type="button" class="border rounded px-3 py-1 text-red-500" *ngIf="trip.canCancel" (click)="cancel(trip)">{{ 'trip.cancel' | t }}</button>
+  <p *ngIf="trip.review">{{ trip.review.rating }}★ {{ trip.review.text }} ({{ trip.review.status | tv: 'status' }})</p>
+  <button type="button" class="border rounded px-3 py-1" *ngIf="trip.canReview && !drafts[trip._id]" (click)="startReview(trip)">{{ 'review.write' | t }}</button>
+  <button type="button" class="border rounded px-3 py-1" *ngIf="trip.review?.canEdit && !drafts[trip._id]" (click)="startReview(trip)">{{ 'review.edit' | t }}</button>
+
+  <div *ngIf="drafts[trip._id] as draft" class="w-full flex flex-col gap-2 mt-2">
+    <label>{{ 'review.rating' | t }}:
+      <select class="border rounded p-1" [(ngModel)]="draft.rating">
+        <option *ngFor="let n of [5, 4, 3, 2, 1]" [ngValue]="n">{{ n }} ★</option>
+      </select>
+    </label>
+    <textarea class="border rounded p-2" rows="3" maxlength="2000" [(ngModel)]="draft.text" [placeholder]="'review.placeholder' | t"></textarea>
+    <small>{{ draft.text.trim().length }} / 20</small>
+    <button type="button" class="bg-red-500 text-white rounded px-3 py-1 self-start" [disabled]="draft.text.trim().length < 20" (click)="submitReview(trip)">{{ 'review.submit' | t }}</button>
+  </div>
+</div>

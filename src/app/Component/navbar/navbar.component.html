@@ -1,0 +1,233 @@
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="px-4 md:px-14 py-2 md:py-3 flex flex-wrap text-xs md:text-base font-normal items-center justify-between sticky top-0 bg-white z-20 drop-shadow-xl">
+
+  <!-- LEFT SECTION -->
+  <div class="flex gap-2 md:gap-10 items-center">
+
+    <!-- LOGO -->
+    <div class="grid place-content-center">
+      <img
+        class="md:w-[4.5rem] md:h-auto w-12 h-10"
+        src="../../../assets/red-bus-with-word-bus-it_600323-482.avif"
+        alt="TedBus Logo">
+    </div>
+
+    <div class="h-6 w-[1px] bg-gray-200"></div>
+
+    <!-- BUS CAB TRAIN -->
+    <div class="flex gap-3">
+
+      <a class="flex flex-col items-center text-center gap-1 px-2 py-3 rounded-lg hover:bg-gray-100">
+        <span class="font-bold text-sm">BUS</span>
+        <p>{{ 'nav.busTickets' | t }}</p>
+      </a>
+
+      <a class="flex flex-col items-center text-center gap-1 px-2 py-3 rounded-lg hover:bg-gray-100">
+        <span class="font-bold text-sm">CAB</span>
+        <p>{{ 'nav.cab' | t }}</p>
+      </a>
+
+      <a class="flex flex-col items-center text-center gap-1 px-2 py-3 rounded-lg hover:bg-gray-100">
+        <span class="font-bold text-sm">TRAIN</span>
+        <p>{{ 'nav.train' | t }}</p>
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ================= RIGHT SECTION ================= -->
+
+  <!-- LOGGED OUT -->
+  <div *ngIf="!isloggedIn" class="flex items-center gap-2 md:gap-3">
+
+    <!-- GOOGLE LOGIN -->
+    <div id="google-btn"></div>
+
+    <!-- LOGIN BUTTON -->
+    <button
+      type="button"
+      (click)="openLogin()"
+      class="bg-white border border-red-600 text-red-600 px-3 md:px-4 py-2 rounded-lg">
+      Login
+    </button>
+
+    <!-- SIGNUP BUTTON -->
+    <button
+      type="button"
+      (click)="openSignup()"
+      class="bg-red-600 text-white px-3 md:px-4 py-2 rounded-lg">
+      Sign Up
+    </button>
+
+  </div>
+
+
+  <!-- LOGGED IN USER ACCOUNT DROPDOWN -->
+ 
+<!-- LOGGED IN USER ACCOUNT DROPDOWN -->
+<div *ngIf="isloggedIn" class="flex items-center gap-3">
+
+  <button
+    type="button"
+    [matMenuTriggerFor]="accountMenu"
+    class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-gray-100 border border-gray-200">
+
+    <span class="font-medium">
+      Account
+    </span>
+
+    <span class="text-gray-600">▼</span>
+  </button>
+
+  <mat-menu #accountMenu="matMenu">
+
+    <button mat-menu-item (click)="navigate('/profile', 'trips')">
+  <span>My Trips</span>
+</button>
+
+    <button mat-menu-item (click)="navigate('/profile', 'wallet')">
+  <span>Wallet/Cards</span>
+</button>
+
+    <button mat-menu-item (click)="navigate('/profile', 'profile')">
+  <span>My Profile</span>
+</button>
+
+    <button mat-menu-item (click)="navigate('/profile', 'wallet')">
+  <span>Wallet</span>
+</button>
+
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item (click)="handlelogout()">
+      <span>Sign Out</span>
+    </button>
+
+  </mat-menu>
+
+</div>
+
+</nav>
+
+
+<!-- ================= LOGIN / SIGNUP POPUP ================= -->
+
+<div
+  *ngIf="showAuthForm"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+
+  <div class="bg-white rounded-xl p-6 w-full max-w-sm shadow-xl relative max-h-[90vh] overflow-y-auto">
+
+    <!-- CLOSE BUTTON -->
+    <button
+      type="button"
+      (click)="closeAuthForm()"
+      class="absolute top-2 right-3 text-xl">
+      &times;
+    </button>
+
+    <!-- HEADING -->
+    <h2 class="text-xl font-bold mb-5">
+      {{ authMode === 'login' ? 'Login to TedBus' : 'Create Account' }}
+    </h2>
+
+
+    <!-- FORM -->
+    <form
+      #authForm="ngForm"
+      (ngSubmit)="authMode === 'login'
+        ? emailLogin(signupEmail, signupPassword)
+        : emailSignup(signupName, signupEmail, signupPassword)">
+
+      <!-- FULL NAME -->
+      <div *ngIf="authMode === 'signup'" class="w-full mb-3">
+
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter your full name"
+          [(ngModel)]="signupName"
+          required
+          class="block w-full box-border border border-gray-400 rounded-lg p-3 bg-white text-black">
+
+      </div>
+
+
+      <!-- EMAIL -->
+      <div class="w-full mb-3">
+
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          [(ngModel)]="signupEmail"
+          required
+          class="block w-full box-border border border-gray-400 rounded-lg p-3 bg-white text-black">
+
+      </div>
+
+
+      <!-- PASSWORD -->
+      <div class="w-full mb-4">
+
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Password
+        </label>
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Password (minimum 8 characters)"
+          [(ngModel)]="signupPassword"
+          required
+          minlength="8"
+          class="block w-full box-border border border-gray-400 rounded-lg p-3 bg-white text-black">
+
+      </div>
+
+
+      <!-- SUBMIT BUTTON -->
+      <button
+        type="submit"
+        [disabled]="!authForm.valid"
+        class="w-full bg-red-600 text-white rounded-lg p-3 disabled:opacity-50">
+
+        {{ authMode === 'login' ? 'Login' : 'Sign Up' }}
+
+      </button>
+
+    </form>
+
+
+    <!-- SWITCH LOGIN / SIGNUP -->
+    <p class="text-sm text-center mt-4">
+
+      {{ authMode === 'login'
+        ? "Don't have an account?"
+        : "Already have an account?" }}
+
+      <button
+        type="button"
+        class="text-red-600 font-semibold ml-1"
+        (click)="authMode === 'login' ? openSignup() : openLogin()">
+
+        {{ authMode === 'login' ? 'Sign Up' : 'Login' }}
+
+      </button>
+
+    </p>
+
+  </div>
+
+</div>
