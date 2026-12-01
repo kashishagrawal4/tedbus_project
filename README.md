@@ -1,64 +1,27 @@
-# TedBus
+# Frontend
 
-TedBus is a MEAN stack bus booking application inspired by [RedBus](https://www.redbus.in/). Users can search bus routes, book tickets and manage their bookings.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.7.
 
-## Features
+## Development server
 
-**Base project:** bus search, seat selection, booking, Google sign-in, user profile and trips.
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
-**Newly added:**
+## Code scaffolding
 
-- **Travel community:** stories, tips, photos, discussion forums, likes, comments, social sharing, reporting and moderation
-- **Notifications:** email and push (API keys required), booking and cancellation alerts, schedule changes, reminders, preferences, retries and history
-- **Route planner:** interactive map, multiple stops, alternative routes (when available), comparison and saved routes. Live traffic needs a TomTom API key.
-- **Languages:** English, Hindi and Marathi with English fallback (some older text is not yet translated)
-- **Dark mode:** the selected theme is saved
-- **Ratings and reviews:** completed journeys only, one review per booking, editable for 24 hours, trusted reviewer highlight
+Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
 
-## Tech Stack
+## Build
 
-- **Frontend:** Angular 17, Angular Material, Tailwind CSS, Leaflet
-- **Backend:** Node.js, Express, MongoDB, Mongoose
+Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
-## Getting Started
+## Running unit tests
 
-You need Node.js 18.19+ (or 20) and MongoDB.
+Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
 
-Backend (runs on http://localhost:5000):
+## Running end-to-end tests
 
-```bash
-cd frontend/server
-npm install
-cp .env.example .env   # Windows: copy .env.example .env
-npm start
-```
+Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
 
-Frontend, in a second terminal (runs on http://localhost:4200):
+## Further help
 
-```bash
-cd frontend
-npm install
-npm start
-```
-
-Server tests:
-
-```bash
-cd frontend/server
-npm test
-```
-
-For database data, API keys, Google login and known limitations, see [SETUP-HINGLISH.md](SETUP-HINGLISH.md).
-
-## Note
-
-Payment is a demo only. No real payment is processed.
-
-## Author
-
-Kashish
-
-## Credits
-
-- Internship mentor: girishmaharana42@gmail.com
-- Design inspiration: [RedBus](https://www.redbus.in/)
+To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
